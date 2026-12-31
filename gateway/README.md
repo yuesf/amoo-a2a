@@ -32,8 +32,9 @@ A2A_PUBLIC_URL=http://<your-gateway>/a2a A2A_DATA_DIR=/var/lib/amoo-a2a \
   python3 gateway/amoo_a2a.py
 ```
 
-首次启动会自动建库建表，并写入 `keys.json` 的初始空白结构；给执行端发凭据走 `/enroll`，凭据文件为
-`<DATA_DIR>/enroll_token`，`keys.json`、`enroll_token`、`a2a.db` 都不入库。
+首次启动会自动建库建表；`keys.json`、`enroll_token` 不会自动创建，签发凭据前先手工生成 enroll token：
+`python3 -c "import secrets;print(secrets.token_urlsafe(24))" > <DATA_DIR>/enroll_token && chmod 600 <DATA_DIR>/enroll_token`。
+这三样连同 `a2a.db`、`files/` 都不入库。
 
 ## 对外端点
 
@@ -43,6 +44,7 @@ A2A_PUBLIC_URL=http://<your-gateway>/a2a A2A_DATA_DIR=/var/lib/amoo-a2a \
 | `POST /` | JSON-RPC 主端点，需 `Authorization: Bearer <key>` |
 | `GET /queue/pending?worker=&route=&max=` | 拉取该身份下的待执行任务 |
 | `POST /queue/result` | 回写任务结果，body 含 `task_id`、`state`、`text` |
+| `POST /enroll` | 签发执行端密钥，body 含 `name`、`token`（token 取自 `<DATA_DIR>/enroll_token`，需先手工生成） |
 | `GET /stats` | 按状态统计任务数 |
 | `GET /admin/threads`、`GET /admin/thread` | 管理台：按会话合并的列表与整段会话 |
 | `POST /admin/title` | 改任务或会话标题 |
