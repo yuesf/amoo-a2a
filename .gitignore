@@ -1,3 +1,15 @@
 node_modules/
 *.log
 .DS_Store
+
+# 网关运行时生成的数据，不入库
+gateway/a2a.db*
+gateway/keys.json
+gateway/enroll_token
+gateway/files/
+gateway/__pycache__/
+
+# Worker 构建产物与签名材料，不入库
+worker-app/build/
+worker-app/*.apk
+worker-app/*.keystore

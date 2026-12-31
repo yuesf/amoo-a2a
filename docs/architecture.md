@@ -58,12 +58,16 @@ cron 触发 → wait.sh 轮询 /queue/pending → 拿到任务 → 逐个执行 
 
 按运行边界分目录，能保证每块只带自己需要的东西，不会把构建产物、APK 二进制、调度配置混在一起。
 
-## 四、源码取回（待补两块）
+## 四、源码与数据边界
 
-`gateway/` 与 `worker-app/` 的源码目前在服务器上，尚未纳入仓库。补齐方式任选其一：
+五块源码都在本仓库内，各自的运行时数据与敏感材料不入库：
 
-1. 在服务器上提供带 token 的打包下载端点（如 `/a2a/src.tar.gz`），本地拉取后解包进对应目录；
-2. 提供可登录服务器的 SSH 密钥，直接同步目录；
-3. 手工打包后上传，再解包入库。
+| 目录 | 不入库的东西 |
+|---|---|
+| `gateway/` | `a2a.db*`、`keys.json`、`enroll_token`、`files/`、`public/mermaid.min.js`（第三方库，部署时下载） |
+| `worker-app/` | `build/`、`*.apk`、签名库 `a2a.keystore` 及其口令 |
+| `executor/` | 认领凭据（放在 `~/.config/amoo-a2a/key`，由 `AMOO_KEY_FILE` 指定） |
+| `cli/` | 客户端配置（`~/.config/amoo/config.json`，权限 600） |
+| `plugin/` | `node_modules/`，以及安装期写入的 token 类配置 |
 
-补齐后本文件与根 `README.md` 的「待补齐」说明同步删除。
+网关的对外地址、数据目录、端口全部走环境变量；Worker 的默认网关地址为空，首次使用在应用内填写。

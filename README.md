@@ -6,19 +6,17 @@ Amoo A2A 整套系统的代码仓库。系统不是单个程序，而是跨三�
 
 | 目录 | 对应组成 | 运行环境 | 说明 |
 |---|---|---|---|
-| `gateway/` | A2A 网关（服务端） | 云服务器 | Agent Card、JSON-RPC 端点、任务队列、管理台页面、附件存储 |
-| `worker-app/` | 手机端 Worker APK | STEPX Neo 手机 | 设备执行端，认领 `route=device` 的任务并执行回传 |
+| `gateway/` | A2A 网关（服务端） | 云服务器 | 单文件 Python 服务：Agent Card、JSON-RPC 端点、任务队列、管理台页面、附件存储 |
+| `worker-app/` | 手机端 Worker APK | STEPX Neo 手机 | Java 源码加构建脚本：设备执行端，认领 `route=device` 的任务并执行回传 |
 | `executor/` | 云端抓取执行端 | 云端容器 | 定时唤醒、轮询队列、回写结果，认领 `route=cloud` 的任务 |
 | `plugin/` | 云端接入插件 `a2a-third-party` | 云端容器 | 把模型发起的工具请求转换成 A2A 调用 |
 | `cli/` | CLI 客户端 | 任意机器 | 绑定网关、直接投递任务 |
 | `docs/` | 文档 | — | 架构、协议与部署说明 |
 
-## 两块待补齐
-
-`gateway/` 与 `worker-app/` 目前只有说明文件，源码仍在服务器上，尚未纳入仓库。补齐方式见 `docs/architecture.md` 末尾的「源码取回」。
-
 ## 各部分怎么起
 
+- 网关：`python3 gateway/amoo_a2a.py`，配置见 `gateway/README.md`（数据目录与对外地址都走环境变量）。
+- Worker APK：`cd worker-app && A2A_KS_PASS=<口令> ./build.sh`，产物不入库。
 - 插件：`cd plugin && npm i && npm run build`，产物 `plugin/dist/index.js` 由 OpenClaw 加载。
 - 执行端：`executor/wait.sh`、`poll.sh`、`result.sh` 读取 `~/.config/amoo-a2a/key` 访问网关；调度由 `executor/cron/` 下的定时任务定义驱动。
 - CLI：`curl -fsSL <gateway>/install.sh | bash -s -- <agent-name> <enroll-token>`。

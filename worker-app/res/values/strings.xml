@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="acc_desc">读取 Amoo 对话页的回复文本，用于把结果回传给任务网关。只读文本，不点击、不输入。</string>
+    <string name="acc_summary">只读对话内容以回传任务结果</string>
+</resources>
