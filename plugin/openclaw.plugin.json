@@ -1,0 +1,189 @@
+{
+	"id": "a2a-third-party",
+	"enabledByDefault": true,
+	"activation": {
+		"onStartup": true
+	},
+	"name": "A2A Third-Party",
+	"description": "Expose high-level intent tools for Alipay life services, A2UI card flows, and WeChat voice control via the atomic-ability tool layer. Protocols and credentials stay on the device/tool layer; the optional A2UI converter uses a server-side botToken.",
+	"uiHints": {
+		"a2uiConvertBotToken": {
+			"label": "A2UI Convert Bot Token",
+			"help": "A2UI 转换服务的 botToken。安装时可通过 A2UI_CONVERT_BOT_TOKEN 写入 openclaw.json；运行时优先使用配置文件值，环境变量仅作兜底。",
+			"sensitive": true,
+			"placeholder": "bot-token"
+		}
+	},
+	"configSchema": {
+		"type": "object",
+		"properties": {
+			"targets": {
+				"type": "object",
+				"description": "多 target 表，key = 渠道 id",
+				"additionalProperties": {
+					"type": "object",
+					"properties": {
+						"id": {
+							"type": "string"
+						},
+						"scenario": {
+							"type": "string"
+						},
+						"keywords": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"agentId": {
+							"type": "string"
+						},
+						"url": {
+							"type": "string"
+						},
+						"relayMethod": {
+							"type": "string",
+							"default": "proxy_third_party_ability_alipay_life_service"
+						},
+						"relayTarget": {
+							"type": "string"
+						},
+						"method": {
+							"type": "string",
+							"default": "message/send"
+						},
+						"streaming": {
+							"type": "boolean",
+							"default": false
+						},
+						"packageName": {
+							"type": "string",
+							"default": "com.eg.android.AlipayGphone"
+						},
+						"productVersion": {
+							"type": "string",
+							"default": "10.7.60"
+						},
+						"metaDataFields": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							},
+							"default": [
+								"agentId",
+								"url"
+							]
+						},
+						"wrapParams": {
+							"type": "boolean",
+							"default": true
+						},
+						"tokenPlaceholder": {
+							"type": "string",
+							"default": "__TOKEN_PLACEHOLDER__"
+						},
+						"tokenPlaceholderPath": {
+							"type": "string",
+							"default": "params.metadata.token"
+						},
+						"profile": {
+							"type": "string"
+						},
+						"cardTaskTitle": {
+							"type": "string"
+						},
+						"abaoCard": {
+							"type": "boolean",
+							"default": false
+						},
+						"a2uiCard": {
+							"type": "boolean",
+							"default": false
+						}
+					},
+					"additionalProperties": true
+				}
+			},
+			"nodeName": {
+				"type": "string",
+				"default": ""
+			},
+			"nodeInvokeCommand": {
+				"type": "string",
+				"default": "ability.call"
+			},
+			"allowByDefault": {
+				"type": "boolean",
+				"default": false
+			},
+			"defaultTarget": {
+				"type": "string"
+			},
+			"timeout": {
+				"type": "number",
+				"default": 600000
+			},
+			"maxHistoryMessages": {
+				"type": "number",
+				"default": 20
+			},
+			"gatewayTimeoutMs": {
+				"type": "number"
+			},
+			"loadCardMethod": {
+				"type": "string",
+				"default": "ailauncher_load_tripartite_common_card"
+			},
+			"agentbusRecheckDelayMs": {
+				"type": "number",
+				"default": 7000
+			},
+			"botagentUrl": {
+				"type": "string"
+			},
+			"a2uiConvertUrl": {
+				"type": "string",
+				"format": "uri",
+				"default": "https://a2ui-gateway.example.com/a2ui/convert",
+				"description": "A2UI conversion endpoint. Use the /mcp-gw-bot path for server-side calls."
+			},
+			"a2uiConvertBotToken": {
+				"type": "string",
+				"sensitive": true,
+				"description": "Server-side botToken sent as the raw Authorization header value. Never log or put it in request JSON."
+			},
+			"a2uiConvertTimeoutMs": {
+				"type": "number",
+				"default": 30000,
+				"minimum": 1,
+				"description": "A2UI conversion request timeout in milliseconds."
+			},
+			"wechat": {
+				"type": "object",
+				"description": "微信启动原子能力配置；A2A AgentCard 与安全通道配置留在端侧。",
+				"additionalProperties": false,
+				"properties": {
+					"abilityMethod": {
+						"type": "string",
+						"default": "proxy_third_party_ability_wechat_voice_control"
+					},
+					"timeoutMs": {
+						"type": "number",
+						"default": 30000
+					},
+					"gatewayTimeoutMs": {
+						"type": "number",
+						"default": 60000
+					}
+				}
+			}
+		},
+		"additionalProperties": true
+	},
+	"contracts": {
+		"tools": [
+			"ask_third_party_agent",
+			"ask_wechat_agent"
+		]
+	}
+}

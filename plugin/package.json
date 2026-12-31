@@ -1,0 +1,35 @@
+{
+	"name": "@openclaw/a2a-third-party",
+	"version": "0.1.48",
+	"private": true,
+	"description": "OpenClaw plugin: Alipay life-service, A2UI card, and WeChat voice-control tools via the atomic-ability tool layer. Cloud holds no A2A credentials.",
+	"type": "module",
+	"devDependencies": {
+		"@types/node": "^22.10.2",
+		"openclaw": "2026.5.3",
+		"typescript": "^5.9.3",
+		"vitest": "^4.1.7",
+		"typebox": "1.1.37"
+	},
+	"peerDependencies": {
+		"openclaw": ">=2026.5.3"
+	},
+	"peerDependenciesMeta": {
+		"openclaw": {
+			"optional": false
+		}
+	},
+	"openclaw": {
+		"extensions": [
+			"./dist/index.js"
+		],
+		"runtimeExtensions": [
+			"./dist/index.js"
+		]
+	},
+	"scripts": {
+		"build": "tsc -p tsconfig.build.json",
+		"test": "vitest run",
+		"typecheck": "tsc -p tsconfig.json --noEmit"
+	}
+}

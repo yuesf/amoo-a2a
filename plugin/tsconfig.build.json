@@ -1,0 +1,36 @@
+{
+	"compilerOptions": {
+		"target": "ES2022",
+		"module": "NodeNext",
+		"moduleResolution": "NodeNext",
+		"strict": true,
+		"esModuleInterop": true,
+		"skipLibCheck": true,
+		"types": ["node"],
+		"rootDir": ".",
+		"outDir": "dist",
+		"declaration": true,
+		"sourceMap": false,
+		"removeComments": true
+	},
+	"include": [
+		"index.ts",
+		"api.ts",
+		"src/config.ts",
+		"src/a2a-frames.ts",
+		"src/codec.ts",
+		"src/profiles.ts",
+		"src/validators.ts",
+		"src/route.ts",
+		"src/transport.ts",
+		"src/nodes-invoke.ts",
+		"src/session-store.ts",
+		"src/pipeline.ts",
+		"src/alipay-abao-card.ts",
+		"src/card-envelope.ts",
+		"src/chat-context.ts",
+		"src/display-name.ts",
+		"src/wechat.ts",
+		"src/wechat-card.ts"
+	]
+}
